@@ -4,6 +4,8 @@
 
 The Lean 4 formalization accompanies the preprint by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784) dated 26 December 2026.
 
+[Version DOI 10.5281/zenodo.25648219](https://doi.org/10.5281/zenodo.25648219) · The preprint and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 Over a finite field of order $q$, consider a tensor with $d\ge 2$ axes of dimensions at least two. An axis is active if its singleton flattening has rank at least two. Assume every flattening has matrix rank at most two. Under this assumption every active axis has singleton rank exactly two.
 
 Write $R_s$ for the ordinary rank over the base field of a nonzero linear functional applied to a product of $s$ elements of the quadratic extension.
@@ -31,7 +33,7 @@ lake build
 lake env lean checks/Verify.lean
 ```
 
-The source tree includes the required Lean modules from YURI ODAGIRI's companion works *Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts* and *Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields*. The [source manifest](vendor/SHA256SUMS) pins the transitive imports of `TensorFlatteningTests.Logarithmic`, `TensorFlatteningTests.Quartets` and `QuadraticMultiplication.Doubling`. These are the 26 December 2026 versions of the testing paper (28 modules used) and multiplication paper (27 modules used). No separate checkout of either project is required.
+The source tree includes the required Lean modules from YURI ODAGIRI's companion works [*Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts*](https://doi.org/10.5281/zenodo.25648240) ([Hexagon 2612.08203v1](https://hexagonmath.org/2612.08203v1)) and [*Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields*](https://doi.org/10.5281/zenodo.25648231) ([Hexagon 2612.08207v1](https://hexagonmath.org/2612.08207v1)). The [source manifest](vendor/SHA256SUMS) pins the transitive imports of `TensorFlatteningTests.Logarithmic`, `TensorFlatteningTests.Quartets` and `QuadraticMultiplication.Doubling`. These are the 26 December 2026 versions of the testing paper (28 modules used) and multiplication paper (27 modules used). No separate checkout of either project is required.
 
 In the `FlatteningRankSpectrum` namespace, [Consequences](FlatteningRankSpectrum/Consequences.lean) contains `model_iff` over arbitrary fields, `boundary` without an extension parameter, `interval_iff`, `runner_up` and the test results `passing_active` and `passing_boundary`. In [Algebra](FlatteningRankSpectrum/Algebra.lean), `plane_model` gives an $F$-linear map intertwining $rI+sH$ with multiplication by $r+s\omega$. [Spectrum](FlatteningRankSpectrum/Spectrum.lean) contains `fixed_axes_iff`, `spectrum` and `maximum`. All results use ordinary rank over the ground field.
 
