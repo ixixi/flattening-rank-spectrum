@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz,booktabs,needspace}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two}
+\newcommand{\VersionDate}{26 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\fontsize{16}{19}\selectfont\bfseries Rank Gaps for Tensors over Finite Fields\\with All Flattening Ranks at Most Two}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\act}{\operatorname{Act}}
+\newcommand{\imc}{\eta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sp}{\mathcal R}
+\newcommand{\lean}[1]{\texttt{#1}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+When all flattenings of a tensor have rank at most two, which ordinary
+ranks can occur? With $d\ge2$ axes of dimensions at least two, every
+field admits ranks $0,\ldots,d$. These are all the ranks over any
+infinite field. Over $\F_q$ the additional candidates are the ranks
+$R_s$ of multiplication of $s-1$ elements of $\F_{q^2}$ over $\F_q$,
+for $3\le s\le d$. Each occurs, and the maximum is $R_d$.
+The first gap occurs at $d=q+2$, where the only rank above $d$ is
+$2q+2$. At every later arity the second largest rank is $R_{d-1}$,
+at least three below the maximum. We recover a product in a quadratic
+algebra from the flattenings and determine the ranks for each prescribed
+set of active axes. The results are formalized in Lean~4.
+\end{abstract}
+
+\section{The gap and the spectrum}\label{sec:intro}
+Over the field of two elements, a four-axis tensor can have ordinary
+rank six while every flattening has rank at most two. Under the same
+bounds, rank five is impossible. This holds for every choice of the four
+dimensions $n_i\ge2$. Over the complex numbers the same flattening
+conditions give precisely the ranks zero through four.
+
+The difference comes from the arithmetic of a quadratic algebra.
+The flattenings force a product representation over the ground field.
+Depending on the roots of a single quadratic, the product takes place
+in a split algebra, in the dual numbers or in a quadratic field.
+Only the last case can produce a gap, and even then the ground field
+must be finite. We first describe the finite-field spectrum and then
+give the criterion over arbitrary fields.
+
+Let $I$ be a finite set of $d\ge2$ axes, $n_i\ge2$ for $i\in I$,
+and $F=\F_q$ unless otherwise specified. Write $T(x)$ for the entries
+of a tensor over $F$, with $x=(x_i)_{i\in I}$ and $0\le x_i<n_i$.
+Its ordinary rank $\rho(T)$ is the minimum length $r$ of an expression
+\begin{equation}\label{eq:cp}
+  T(x)=\sum_{h=1}^r c_h\prod_{i\in I} f_{hi}(x_i),\qquad c_h,f_{hi}(x_i)\in F .
+\end{equation}
+A coordinate expansion gives a finite expression, and one factor in
+each term can absorb $c_h$. The empty sum has rank zero.
+For $J\subseteq I$, put the indices in $J$ on the rows and the
+others on the columns. Denote the resulting matrix rank by $r_J(T)$.
+We study
+\begin{equation}\label{eq:bounded}
+ \B=\{T:r_J(T)\le2\text{ for every }J\subseteq I\},\qquad
+ \Sp=\{\rho(T):T\in\B\}.
+\end{equation}
+An axis $i$ is \emph{active} if $r_{\{i\}}(T)\ge2$.
+Write $\act(T)$ for this set and $\Sp(S)$ for the ranks in $\B$
+with $\act(T)=S$.
+
+For a quadratic extension $K/F$ and a nonzero $F$-linear functional
+$\lambda:K\to F$, put
+\begin{equation}\label{eq:R}
+ R_s=\rk_F\big((x_1,\ldots,x_s)\longmapsto\lambda(x_1\cdots x_s)\big)
+ \qquad(s\ge1).
+\end{equation}
+Here terms are products of $s$ linear forms, with no symmetry required.
+Dualizing the output identifies $R_s$ with the rank of multiplication
+of $s-1$ inputs for $s\ge2$ \cite[Proposition~2.2]{M}.
+Section~\ref{sec:types} explains independence of the choices.
+
+\begin{theorem}[Rank spectrum]\label{thm:spectrum}
+For any prescribed $S\subseteq I$ with $s=|S|$,
+\begin{equation}\label{eq:fixed}
+ \Sp(S)=
+ \begin{cases}
+ \{0,1\}&s=0,\\
+ \varnothing&s=1,\\
+ \{2,s,R_s\}&s\ge2.
+ \end{cases}
+\end{equation}
+Consequently
+\[
+ \Sp=\{0,1,\ldots,d\}\cup\{R_s:3\le s\le d\},
+ \qquad \max\Sp=R_d .
+\]
+Every rank above $d$ determines the number of active axes uniquely.
+\end{theorem}
+
+\begin{theorem}[First gap and subsequent gaps]\label{thm:gap}
+The spectrum contains every integer from zero to its maximum
+if and only if $d\le q+1$. In that range it is $\{0,\ldots,d\}$.
+At $d=q+2$,
+\begin{equation}\label{eq:gap}
+ \Sp=\{0,1,\ldots,q+2\}\cup\{2q+2\},\qquad
+ \Sp(I)=\{2,q+2,2q+2\}.
+\end{equation}
+For $d\ge q+3$, the second largest rank is $R_{d-1}$ and
+\[
+               d<R_{d-1}\le R_d-3 .
+\]
+\end{theorem}
+
+Larger values of $R_s$ remain parameters in Theorem~\ref{thm:spectrum}.
+The criterion for a gap needs none of them. Call a nonnegative integer
+a \emph{gap} if it is missing from $\Sp$ and some larger integer belongs
+to $\Sp$. We refer here to the spectrum without a restriction on active axes.
+
+\begin{theorem}[Field criterion]\label{thm:fields}
+For any field $F$, $d\ge1$ and all $n_i\ge2$, the spectrum has a gap
+if and only if $F$ is finite and $d\ge |F|+2$.
+Over every infinite field,
+\[
+ \Sp=\{0,1,\ldots,d\},\qquad \Sp(S)=\{2,s\}\quad (s=|S|\ge2).
+\]
+The cases $s=0,1$ are as in~\eqref{eq:fixed}.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+For complex tensors, Landsberg and Manivel \cite[Theorem~5.1]{LM}
+identify the projective locus of the flattening conditions with the
+second secant variety of the Segre variety.
+Ballico and Bernardi \cite[Theorem~1 and Corollary~1]{BB}
+describe ranks there over an algebraically closed field of
+characteristic zero, including the ranks on tangent spaces.
+For comparison, over any algebraically closed field the two
+possibilities for the algebra are $F\times F$ and
+$F[\eps]/(\eps^2)$. They give the familiar secant and tangent
+expressions. The former adds two products, while the coefficient of
+$\eps$ in the latter is the sum obtained by varying one factor at a
+time. Here $\eps$ is nilpotent and the algebra has a unit.
+If an irreducible quadratic exists, multiplication in the resulting
+field adds another case. Over an infinite field interpolation keeps
+its rank at $s$ for every $s$. The arithmetic gap in
+Theorem~\ref{thm:fields} arises when this last rank jumps over a
+finite field. Our argument uses tensor entries over $F$ throughout,
+in every characteristic.
+
+Bremner and Stavrou \cite[\S4.1]{BS} computed the rank distribution of
+\emph{all} binary $2\times2\times2\times2$ arrays, including arrays of
+both ranks five and six. Equation~\eqref{eq:gap} separates these two
+ranks under the flattening bounds. In the arithmetic part we use
+theorems from \cite{M} about a particular family of multiplication
+tensors. Here we recover that family, together with
+two elementary cases, from the flattening conditions alone.
+A second companion paper \cite{C} determines which lists of cuts enforce
+the bounds. Section~\ref{sec:tests} relates those tests to the rank spectrum.
+
+\clearpage
+\section{From cuts to a quadratic algebra}\label{sec:model}
+In this section $F$ is any field. Let $A_{a,b}$ be the commutative algebra with basis $1,\omega$
+over $F$ with $\omega^2=a+b\omega$. Write
+$\imc(u+v\omega)=v$. The following description keeps every original
+coordinate, including axes on which the tensor has rank one.
+
+\begin{theorem}[Product representation]\label{thm:normal}
+A tensor belongs to $\B$ if and only if, for some $a,b\in F$ and
+tables $f_i:\{0,\ldots,n_i-1\}\to A_{a,b}$,
+\begin{equation}\label{eq:model}
+             T(x)=\imc\left(\prod_{i\in I} f_i(x_i)\right).
+\end{equation}
+\end{theorem}
+
+The reverse implication holds with any two-dimensional commutative
+$F$-algebra $A$ and any linear functional $L$ in place of $\imc$.
+For a cut, write the two partial products as $U$ and $V$.
+In a basis $e_0,e_1$, write $U=u_0 e_0+u_1 e_1$. Then
+$L(UV)=u_0 L(e_0 V)+u_1 L(e_1 V)$ is a sum of two outer products.
+
+The forward implication starts with an active axis.
+Lemma~\ref{lem:shorten} finds an invertible two-axis slice after reversible
+slice additions. This slice lets us recover all remaining coordinates
+by matrices in one plane (Lemma~\ref{lem:transfer}). Lemma~\ref{lem:cyclic}
+turns those matrices into multiplication in a single algebra.
+
+Suppose $i$ is active.
+Fix two values $p,p'$ on this axis and put
+\[
+     u(x)=\big(T(x[i\gets p]),T(x[i\gets p'])\big)^{\mathsf T}.
+\]
+The notation $x[i\gets p]$ replaces just that entry in the tuple.
+Some $p,p'$ and contexts $x,y$ give independent columns $u(x),u(y)$.
+Indeed, if all such determinants vanish, any nonzero entry provides a
+rank-one factorization of the singleton flattening by cross multiplication.
+
+\begin{lemma}[Shortening the column pair]\label{lem:shorten}
+It suffices to prove~\eqref{eq:model} when two independent columns
+differ, outside $i$, on just one axis $j$.
+\end{lemma}
+\begin{proof}
+Induct on the number of coordinates outside $i$ allowed to differ.
+No independent pair agrees everywhere there. Choose a differing $k\ne i$
+and abbreviate
+\[
+ X=u(x),\quad Y=u(y),\quad
+ U=u(x[k\gets y_k]),\quad V=u(y[k\gets x_k]).
+\]
+If $U,Y$ or $X,V$ are independent, the pair agrees at $k$ and we can
+induct. If $X,U$ are independent we have the desired two-axis slice.
+These choices are shown in Figure~\ref{fig:shorten}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\node at (0,1.55) {other indices};
+\node at (2.05,1.55) {value $x_k$};
+\node at (4.25,1.55) {value $y_k$};
+\node at (0,.75) {from $x$};
+\node at (0,-.42) {from $y$};
+\draw[gray] (1.16,1.15)--(5.08,1.15);
+\node (X) at (2.05,.75) {$X$};
+\node (V) at (2.05,-.42) {$V$};
+\node (U) at (4.25,.75) {$U$};
+\node (Y) at (4.25,-.42) {$Y$};
+\draw[very thick,ink] (X)--(V) (U)--(Y);
+\draw[densely dashed] (X)--(U);
+\draw[->,thick] (5.1,.2)--(7.8,.2) node[midway,above] {add right};
+\node at (6.45,-.1) {to left};
+\node at (8.95,1.55) {value $x_k$};
+\draw[gray] (8,1.15)--(9.9,1.15);
+\node (XU) at (8.95,.75) {$X+U$};
+\node (VY) at (8.95,-.42) {$V+Y$};
+\draw[very thick,ink] (XU)--(VY);
+\end{tikzpicture}
+\caption{Each letter denotes a two-entry column, with $X,Y$ independent. A solid segment joins
+columns agreeing at $k$. An independent pair along the dashed segment
+provides a pivot directly. If none of the three marked pairs on the
+left is independent, the solid pair on the right is independent.}
+\label{fig:shorten}
+\end{figure}
+
+In the remaining case write $[X,Y]$ for the determinant.
+The identity
+\[
+ [X,Y][U,V]=[Y,V][X,U]+[U,Y][X,V]
+\]
+gives $[U,V]=0$. Add the $y_k$ slice to the $x_k$ slice.
+The new pair at $x$ and $y[k\gets x_k]$ has determinant
+$[X+U,V+Y]=[X,Y]\ne0$. It agrees at $k$.
+The addition acts on rows or columns of every flattening, so all
+bounds persist. Induct on this tensor and recover the original
+presentation by subtracting $f_k(y_k)$ from $f_k(x_k)$.
+This last step uses linearity of multiplication and of $\imc$.
+\end{proof}
+
+\begin{lemma}[Transfer matrices]\label{lem:transfer}
+Suppose $T\in\B$, the columns $u(z),u(y)$ are independent and
+$z,y$ differ only at $j$ outside $i$. Put $D=I\setminus\{i,j\}$.
+For each $k\in D$ there are two-by-two matrices $M_k(v)$ satisfying
+\begin{equation}\label{eq:transfer}
+ u(x)=M_k(x_k)\,u(x[k\gets z_k]).
+\end{equation}
+All these matrices belong to $\langle \mathrm{Id},H\rangle_F$ for a single
+nonscalar matrix $H$.
+There is a row $L(v)$ for each value on $i$ such that $T(x)=L(x_i)u(x)$.
+\end{lemma}
+\begin{proof}
+To measure the effect of changing the other axes, use the two
+independent columns as a reference frame. Let $P=[u(z)\ \ u(y)]$.
+For a middle assignment $w$ on $D$, put
+\[
+ M(w)=[u(z[D\gets w])\ \ u(y[D\gets w])]P^{-1}.
+\]
+Thus $M(z_D)=\mathrm{Id}$. On the cut $D\mid\{i,j\}$ each $M(w)$ depends
+linearly on the row indexed by $w$. The row space has dimension
+at most two. Explicitly, if some $M(w_0)$ is nonscalar, the
+rows at $z_D,w_0$ are independent and span all rows. Take
+$H=M(w_0)$. If every matrix is scalar, take $H=\operatorname{diag}(0,1)$.
+
+Set $M_k(v)=M(z_D[k\gets v])$. On the cut $\{i,k\}$ the two rows at
+$(p,z_k),(p',z_k)$ form a basis for the row space, as witnessed by $P$.
+Express the two rows at $(p,v),(p',v)$ in that basis.
+Reading the coefficients on the same pair of columns gives $M_k(v)$.
+Reading the identity on an arbitrary column gives~\eqref{eq:transfer}.
+On the cut $\{i\}$ the identical interpolation using $p,p'$ expresses
+each row $v$ by coefficients $L(v)$. All interpolation here uses just
+a nonzero two-by-two determinant and vanishing three-by-three minors.
+\end{proof}
+
+\begin{lemma}[One algebra for all axes]\label{lem:cyclic}
+For a nonscalar $H$ there are $a,b\in F$ and an $F$-linear map
+$\phi:F^2\to A_{a,b}$ such that each $M=r\,\mathrm{Id}+sH$ satisfies
+$\phi(Mv)=(r+s\omega)\phi(v)$. For every row $L$ there is an
+$l\in A_{a,b}$ with $Lv=\imc(l\phi(v))$ for all $v$.
+\end{lemma}
+\begin{proof}
+Choose a row $p$ with $p,pH$ independent. If both coordinate rows
+fail, $H$ is diagonal, and failure of their sum would force equal
+diagonal entries. Put $a=-\det H$ and $b=\operatorname{tr}H$.
+We want $\imc(\phi(v))=pv$ and $\imc(\omega\phi(v))=pHv$ so that
+multiplication reproduces both rows. Since $\omega^2=a+b\omega$,
+the required constant term is $pHv-bpv$. Thus set
+\[
+            \phi(v)=(pHv-bpv)+(pv)\omega .
+\]
+This map is linear. Substituting $H^2=a\,\mathrm{Id}+bH$ gives
+$\phi(Hv)=\omega\phi(v)$.
+For $l=l_0+l_1\omega$ one has
+$\imc(l\phi(v))=l_0pv+l_1pHv$, so take the coefficients of $L$
+in the chosen row basis.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:normal}]
+For $k\in D$, take $f_k(x_k)$ to be the multiplier in
+Lemma~\ref{lem:cyclic} corresponding to $M_k(x_k)$.
+Equation~\eqref{eq:transfer} removes each middle coordinate in turn.
+After all removals the column depends only on $x_j$, so take
+$f_j(x_j)=\phi(u(z[j\gets x_j]))$. For $f_i(x_i)$ take the element
+representing $L(x_i)$. This gives~\eqref{eq:model}, also when $D$
+is empty. Lemma~\ref{lem:shorten} returns the tables in the original
+coordinates. If there is no active axis, the next lemma gives rank at
+most one. A single product can be represented by multiplying one factor
+by $\omega$ and taking all others in $F$. Since $\imc(1)=0$, constant tables equal to $1$
+give the zero tensor.
+\end{proof}
+
+\section{Recovering ordinary rank}\label{sec:rank}
+Still over an arbitrary field, we justify both directions of the passage between coordinate
+tables and multilinear forms. This is needed even when the ambient
+dimensions exceed two.
+
+\begin{lemma}[Inactive factors]\label{lem:cp}
+Let $T\ne0$ and choose $z$ with $T(z)\ne0$. For $S=\act(T)$,
+\begin{equation}\label{eq:peel}
+ T(x)=\left(\prod_{i\notin S}w_i(x_i)\right)
+ T(x[I\setminus S\gets z_{I\setminus S}]),\qquad
+ w_i(v)=\frac{T(z[i\gets v])}{T(z)}.
+\end{equation}
+If $S$ is empty the rank is one. Otherwise $|S|\ge2$ and $\rho(T)\ge2$.
+\end{lemma}
+\begin{proof}
+Cross multiplication on the singleton cut of an inactive axis
+gives $T(x)=w_i(x_i)T(x[i\gets z_i])$. Repeat for the remaining
+inactive axes. If $|S|\le1$, equation~\eqref{eq:peel} is a single
+product, and all singleton cuts have rank at most one.
+\end{proof}
+
+For $T\in\B$ nonzero, insert~\eqref{eq:model} into~\eqref{eq:peel}.
+Absorb the fixed product outside $S$ into a functional
+$L(v)=\imc((\prod_{i\notin S}f_i(z_i))v)$. Then
+\begin{equation}\label{eq:chart}
+ T(x)=\left(\prod_{i\notin S}w_i(x_i)\right)
+           L\left(\prod_{i\in S}f_i(x_i)\right),\qquad L\ne0 .
+\end{equation}
+For every $i\in S$, two values of $f_i$ form a basis of $A_{a,b}$.
+Indeed, take a nonzero minor in that singleton cut.
+A zero value or a proportional pair of values in the two selected rows
+would make that determinant vanish.
+
+\begin{lemma}[Two directions of rank transfer]\label{lem:restriction}
+In~\eqref{eq:chart} suppose $S$ is nonempty, $w_i(z_i)=1$ and each
+$f_i$ for $i\in S$ contains a basis of the two-dimensional algebra $A$.
+Then $\rho(T)$ equals the ordinary rank of the $s$-linear form
+\[
+  (v_1,\ldots,v_s)\longmapsto L(v_1\cdots v_s),\qquad v_i\in A,
+  \qquad s=|S|.
+\]
+\end{lemma}
+\begin{proof}
+A formula for the form gives a coordinate expression of the same length
+by substitution and insertion of the outside factors. Conversely, in
+a coordinate expression fix all outside indices at $z_i$. On each
+selected axis retain the two indices giving its basis. Extend the two
+values of each retained factor to a linear functional on that basis.
+The resulting formula agrees on every tuple of basis elements, hence
+everywhere by multilinearity. Scalar coefficients can be put into
+the first selected axis.
+\end{proof}
+
+\section{The three cases and their realization}\label{sec:types}
+Suppose $s\ge2$ in~\eqref{eq:chart}. We use the ordinary rank of
+the product form in Lemma~\ref{lem:restriction} and the lower bound
+two from Lemma~\ref{lem:cp}.
+
+\begin{proposition}\label{lem:types}
+For $F=\F_q$ the rank in~\eqref{eq:chart} is given by the following
+table for $A=A_{a,b}$ and $S=\act(T)$.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Roots in $F$ of $Z^2-bZ-a$ & $\rho(T)$\\
+\midrule
+Two distinct roots & $2$\\
+One double root & $s$\\
+No root & $R_s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+For a root $z$, evaluation $E_z(u+v\omega)=u+vz$ is multiplicative.
+With distinct roots $z,w$, every $x$ has the expression
+\[
+ x=E_z(x)\frac{\omega-w}{z-w}+E_w(x)\frac{\omega-z}{w-z}.
+\]
+Apply $L$ to this identity for $x=\prod_i v_i$ to get two terms.
+
+For a double root $z$ we have $b=2z$ and $\eps=\omega-z$
+satisfies $\eps^2=0$. Write $x=E_z(x)+\imc(x)\eps$. If $L(\eps)=0$
+the product form has rank at most one. Otherwise the identity
+\[
+       L(xy)=E_z(x)L(y)+L(\eps)\imc(x)E_z(y)
+\]
+gives a formula of length $s$ by induction from length one.
+The next lemma gives the matching lower bound.
+
+With no root, $A_{a,b}$ is a quadratic field over $F$. Any two such
+fields are isomorphic over $F$, since both are splitting fields of
+$X^{q^2}-X$. Transporting factors by the isomorphism and its inverse
+preserves all formula lengths. Over one field, nonzero functionals give
+the same lengths by \cite[Proposition~3.1]{M}. Thus the rank is $R_s$.
+For completeness, a quadratic extension exists in every characteristic.
+The map $x\mapsto x^2-x$ has the same value at $0$ and $1$, so on $F$
+it misses some $a$. Take $b=1$ with this $a$.
+\end{proof}
+
+\begin{lemma}[A square-zero lower bound]\label{lem:dual}
+Let $A$ be a commutative unital $F$-algebra and $L:A\to F$ linear.
+If $\eps^2=0$, $L(\eps)\ne0$ and $s\ge1$, every finite expression
+of $L(v_1\cdots v_s)$ as a sum of products of linear forms, one per variable,
+has at least $s$ terms.
+\end{lemma}
+\begin{proof}
+The one-variable assertion follows by evaluation at $\eps$.
+For $s>1$, evaluate any formula at $(\eps,1,\ldots,1)$.
+Some first factor $\alpha$ has $\alpha(\eps)\ne0$.
+Substitute $u=1-(\alpha(1)/\alpha(\eps))\eps$ for the first input.
+This eliminates the chosen term. The remaining formula represents the
+product form for $L'(x)=L(ux)$ in $s-1$ variables. Since $u\eps=\eps$,
+the induction hypothesis applies to $L'$, proving the bound.
+\end{proof}
+
+\begin{lemma}[Realization on a prescribed set]\label{lem:witness}
+For each $S$ of size $s\ge2$ the ranks $2,s,R_s$ are attained
+with exactly $S$ active.
+\end{lemma}
+\begin{proof}
+Take $A=A_{0,1}$, $A_{0,0}$ or $K$, respectively.
+Choose a basis $1,\theta$ and take $L(1)=0$, $L(\theta)=1$.
+On each selected axis put $\theta$ at index $1$ and $1$ at every
+other index. On the remaining axes use the constant $1$. Apply $L$
+to the product of these tables. The proof of the reverse implication
+in Theorem~\ref{thm:normal} puts the tensor in $\B$.
+Two different selected axes, with all other indices fixed at zero,
+give the slice
+\[
+                \begin{pmatrix}0&1\\1&L(\theta^2)\end{pmatrix}.
+\]
+Thus every selected axis is active. The tensor is independent of
+every outside index. The rank calculations above now apply, using
+Lemma~\ref{lem:restriction} directly for $K$.
+\end{proof}
+
+\section{Arithmetic of the spectrum}\label{sec:arithmetic}
+For clarity, the numerical inputs from \cite[Theorems~4.1, 8.5, 12.3
+and Proposition~14.1]{M} are
+\begin{align}
+ R_s&\ge s,\qquad
+ R_{s+1}\ge R_s+\lceil R_s/q\rceil \qquad(s\ge1),\label{eq:growth}\\
+ R_s&=s\quad(1\le s\le q+1),\qquad R_{q+2}=2(q+1).\label{eq:jump}
+\end{align}
+For the first inequality compare also the division-algebra lower bound
+of Bl\"aser, Mayer and Shringi \cite[Lemma~7]{BMS}, applied to $s-1$
+multiplication inputs for $s\ge2$. The proof checked here imports
+the multiplication results directly from the Lean development of \cite{M}.
+
+\paragraph{Why does the rank double?}
+For $s\ge2$, write each of the $s-1$ factors in the multiplication problem as
+$a_i+b_i\theta$ in a basis $1,\theta$ of $K$. Their product is
+$P(\theta)$ for $P(X)=\prod_i(a_i+b_iX)$. Evaluations at $s-1$
+distinct field elements and the coefficient $\prod_i b_i$ of $X^{s-1}$
+give $s$ products of linear forms. Interpolation recovers $P$ from
+these data \cite[Proposition~8.2]{M}. The projective line over $\F_q$
+provides exactly $q+1$ points, counting infinity. At $s=q+2$ this
+construction runs out of points. Expanding the extra factor in the
+basis still gives an upper bound of $2(q+1)$ \cite[Corollary~2.5]{M}.
+
+The matching lower bound has to cover every decomposition. Here is
+the argument behind \cite[Proposition~9.7, Lemmas~9.8 and~12.1,
+Theorem~12.2]{M}. In a shortest formula of length $N$ for~\eqref{eq:R},
+write the linear forms on axis $i$ as multiples of $x+z_i(j)x^q$,
+where $j$ indexes the terms. For a set $U$ of axes let $h(U)$ be
+the dimension over $K$ of the span in $K^N$ of the coordinatewise
+products $\prod_{i\in V} z_i$ for $V\subseteq U$. Expanding the
+formula in $x_i,x_i^q$ gives zero weighted sum for every nonempty
+proper subset of axes, with weights given by the products of the
+nonzero multipliers. Hence for a nontrivial split $U,U^c$ the two spans become
+orthogonal under a nondegenerate weighted pairing upon omitting the
+generator for $V=U$ on the first side and that for $V=\varnothing$
+on the second. Thus $h(U)+h(U^c)\le N+2$. The key step in \cite{M}
+uses the kernel directions of the forms to find, for $s\ge q+2$,
+a split with $h(U)\ge2|U|$ and $h(U^c)\ge2|U^c|$. It follows that
+$N\ge2s-2$, exactly the upper bound at $s=q+2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+The zero tensor and the constant one tensor give $\Sp(\varnothing)$
+by Lemma~\ref{lem:cp}. That lemma rules out one active axis.
+Proposition~\ref{lem:types} and Lemma~\ref{lem:witness} give both
+inclusions for every other $S$. Taking the union gives the stated
+spectrum, since $R_2=2$. By~\eqref{eq:growth}, $R_s$ increases strictly
+and $R_d\ge d$. Therefore $R_d$ is the maximum. A rank greater than $d$
+must be $R_s$ with $s=|\act(T)|$, and strict increase determines $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Equation~\eqref{eq:jump} gives the initial interval and the two
+spectra at $d=q+2$. The integers $q+3,\ldots,2q+1$ are missing there.
+In particular for $q=2$, $d=4$, the spectrum is
+$\{0,1,2,3,4,6\}$, with $\{2,4,6\}$ at full support.
+
+For $s\ge q+2$ we have $R_s\ge2(q+1)>2q$, so~\eqref{eq:growth}
+increases $R_s$ by at least three at each step. For $d=q+3+j$,
+$j\ge0$, this gives $R_{d-1}\ge 2(q+1)+3j>d$.
+It follows from Theorem~\ref{thm:spectrum} that $R_{d-1}$ is
+the largest rank strictly below $R_d$. In particular a gap persists
+at every later arity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields}]
+For $d=1$ every flattening has only one row or one column, so its
+rank is at most one. Thus $\act(T)=\varnothing$ even for a nonzero
+vector, and $\Sp=\{0,1\}$. For $d\ge2$ the finite-field
+assertion follows from Theorem~\ref{thm:gap}. Suppose now that
+$F$ is infinite. For $s\ge2$ the first two computations in
+Proposition~\ref{lem:types} work unchanged. If the quadratic has no
+root, use $K=A_{a,b}$ itself and the nonzero functional in~\eqref{eq:chart}.
+For every finite $s$ we can choose $s-1$ distinct interpolation nodes.
+The resulting upper bound $s$ is sharp by
+\cite[Corollary~8.3]{M}. Thus the only ranks on $S$ are $2,s$,
+and the first two constructions of Lemma~\ref{lem:witness}
+realize both. Lemma~\ref{lem:cp} deals with $s=0,1$ as before.
+Taking the union over $S$ proves the assertion.
+
+In particular this applies to every field over which all quadratics
+split, including algebraically closed fields. Indeed, on a finite field
+the map $x\mapsto x^2-x$ misses a value, as in the proof of
+Proposition~\ref{lem:types}.
+\end{proof}
+
+\section{Testing a list of cuts}\label{sec:tests}
+The definition of $\B$ ranges over $2^d$ Boolean cuts. Reversal
+transposes the matrix, and the constant cuts have rank at most one.
+This leaves $2^{d-1}-1$ nontrivial cuts up to reversal, one for each
+nonempty subset of axes away from a fixed axis. For $d\ge4$, a list
+of logarithmic length already suffices to preserve the entire
+spectrum. We first recall which lists work.
+
+A tensor passes a list of cuts when its flattening rank on each listed
+cut is at most two. For axes $i,j$ let $D_{ij}$ be the set of positions
+in the list at which the cut separates $i$ from $j$. Consider
+\begin{align}
+ D_{ij}\cap D_{kl}&\ne\varnothing
+    &&\text{for distinct }i,j,k,l,\tag{W}\label{eq:W}\\
+ D_{ij}\cap D_{ik}&\ne\varnothing
+    &&\text{for distinct }i,j,k\text{ with }n_i\ge3.\tag{T}\label{eq:T}
+\end{align}
+
+\begin{corollary}\label{cor:tests}
+Let $F$ be any field, $d\ge4$ and $n_i\ge2$ for all $i$.
+A list gives exactly $\B$ as its set of passing tensors if and only
+if it satisfies \eqref{eq:W} and \eqref{eq:T}. Theorems~\ref{thm:spectrum}--\ref{thm:fields}
+then hold for passing tensors over their respective fields.
+
+Under \eqref{eq:W} alone, for each prescribed $S\subseteq I$ with
+$s=|S|\ge4$, the ranks of passing tensors with $\act(T)=S$ form
+exactly $\Sp(S)$. This is $\{2,s\}$ over an infinite field and
+$\{2,s,R_s\}$ over $\F_q$. In particular, over $\F_q$ at $d=q+2$
+the ranks with all axes active are $2,q+2,2q+2$.
+\end{corollary}
+\begin{proof}
+The equivalence follows from \cite[Theorem~1.1]{C}. Under~\eqref{eq:W}, any
+passing tensor with at least four active axes belongs to $\B$ by
+\cite[Proposition~5.2]{C}. Conversely every tensor in $\B$ passes.
+For $\act(T)=S$ with $|S|\ge4$, the two sets of tensors thus coincide. Apply
+Theorems~\ref{thm:fields} and~\ref{thm:spectrum}, then~\eqref{eq:gap} since $q+2\ge4$.
+\end{proof}
+
+\begin{corollary}[One list for every field]\label{cor:uniform}
+For $d\ge4$ one can choose a list of $5\lceil\log_2 d\rceil-2$
+nonconstant cuts, allowing repetitions, before specifying $F$ or
+the dimensions $n_i\ge2$. The passing tensors have exactly the same
+ranks as $\B$, also for every prescribed active set. Their unrestricted
+spectrum has a gap exactly when $F$ is finite and $d\ge |F|+2$.
+\end{corollary}
+\begin{proof}
+The list of \cite[Theorem~1.3]{C} gives $\B$ for every such
+choice. Apply Corollary~\ref{cor:tests} and Theorem~\ref{thm:fields}.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+The repository is
+\href{https://github.com/ixixi/flattening-rank-spectrum}{\texttt{ixixi/flattening-rank-spectrum}}.
+The formalization uses Lean~4.35.0 and Mathlib revision \lean{56a005855ea1}.
+It includes the required source modules from \cite{M,C}.
+In \lean{FlatteningRankSpectrum}, \lean{Bounded} quantifies over all
+Boolean cuts of a coordinate tensor. The function \lean{ordinary}
+takes the minimum length in~\eqref{eq:cp}, after proving existence.
+The predicate \mbox{\lean{Occurs F n r}} means that some tensor in $\B$
+has rank $r$. The predicate \mbox{\lean{Attains F n S r}} also prescribes
+its active set.
+For example, \lean{fixed\_axes\_iff} gives
+\[
+ \lean{Attains}\ F\ n\ S\ r\ \longleftrightarrow\
+ (s=0\land r\le1)\ \lor\
+ (2\le s\land (r=2\lor r=s\lor r=\lean{R}\ \lambda\ s)),
+\]
+where $s=|S|$. Its hypotheses are a finite base field, a quadratic
+field extension, a nonzero functional and $n_i\ge2$.
+The declaration \lean{boundary} constructs the required extension
+internally, leaving only the base field, format and $d=q+2$ as inputs
+to~\eqref{eq:gap}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Selected declarations\\
+\midrule
+Theorem~\ref{thm:normal} &
+  \lean{shorten}, \lean{plane\_model}, \lean{Pivot.model}, \lean{model\_iff}\\
+Lemma~\ref{lem:restriction} &
+  \lean{extend}, \lean{Chart.upper}, \lean{Chart.lower}\\
+Proposition~\ref{lem:types} &
+  \lean{classification}, \lean{R\_canonical}\\
+Lemma~\ref{lem:witness} &
+  \lean{attain\_two}, \lean{attain\_count}, \lean{attain\_field}\\
+Theorem~\ref{thm:spectrum} &
+  \lean{fixed\_axes\_iff}, \lean{spectrum}, \lean{maximum}, \lean{determines\_count}\\
+Theorem~\ref{thm:gap} &
+  \lean{boundary}, \lean{binary}, \lean{runner\_up}, \lean{interval\_iff}\\
+Theorem~\ref{thm:fields} &
+  \lean{fixed\_axes\_infinite}, \lean{spectrum\_infinite}, \lean{hasGap\_iff}\\
+Corollary~\ref{cor:tests}, \eqref{eq:W} and \eqref{eq:T} &
+  \lean{tests}, \lean{passing\_spectrum}\\
+Corollary~\ref{cor:tests}, \eqref{eq:W} alone &
+  \lean{passing\_active}, \lean{passing\_boundary}\\
+Corollary~\ref{cor:uniform} &
+  \lean{all\_cuts}, \lean{uniform\_tests}\\
+\bottomrule
+\end{tabular}
+\end{center}
+After \lean{lake build}, run \lean{lake env lean checks/Verify.lean}
+to inspect the types and axiom dependencies. For the main results
+\lean{\#print axioms} reports \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound}. No enumeration or external rank computation
+enters the proofs.
+
+\paragraph{Conclusion.}
+The flattening bounds force a product in a two-dimensional algebra.
+Ranks above the number of axes require a quadratic field extension
+of a finite field. Each further exact multiplication rank would
+determine a new maximum and the complete numerical spectrum at that
+arity if the preceding ranks were also known.
+
+\paragraph{Acknowledgments and AI assistance.}
+The author thanks the contributors to Lean and Mathlib.
+AI-assisted research notes proposed connecting the two companion
+results. OpenAI Codex (GPT-6.3 Astra) developed the coordinate proof and
+the subsequent gap analysis, formalized the results, prepared the
+manuscript and figure, and assisted with literature checks and verification.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\item[] For works with an arXiv link, section, theorem and corollary
+numbers refer to the indicated arXiv version.
+\bibitem{BB} E.~Ballico and A.~Bernardi,
+\emph{Tensor ranks on tangent developable of Segre varieties},
+\href{https://doi.org/10.1080/03081087.2012.716430}{Linear and Multilinear Algebra
+\textbf{61} (2013), 881--894}.
+Preprint \href{https://arxiv.org/abs/1210.7976v2}{arXiv:1210.7976v2} (2012).
+
+\bibitem{BMS} M.~Bl\"aser, H.~Mayer and D.~Shringi,
+\emph{On the multilinear complexity of associative algebras},
+STACS 2023, LIPIcs \textbf{254} (2023), 12:1--12:18.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2023.12}{doi:10.4230/LIPIcs.STACS.2023.12}.
+
+\bibitem{BS} M.~R.~Bremner and S.~G.~Stavrou,
+\emph{Ranks of 0-1 arrays of size $2\times2\times2$ and $2\times2\times2\times2$},
+preprint \href{https://arxiv.org/abs/1112.0298v1}{arXiv:1112.0298v1} (2011).
+See also the same authors, \emph{Canonical forms of $2\times2\times2$ and
+$2\times2\times2\times2$ arrays over $\F_2$ and $\F_3$},
+\href{https://doi.org/10.1080/03081087.2012.721362}{Linear and Multilinear Algebra
+\textbf{61} (2013), 986--997}.
+
+\bibitem{LM} J.~M.~Landsberg and L.~Manivel,
+\emph{On the ideals of secant varieties of Segre varieties},
+\href{https://doi.org/10.1007/s10208-003-0115-9}{Foundations of Computational Mathematics
+\textbf{4} (2004), 397--422}.
+Preprint \href{https://arxiv.org/abs/math/0311388v1}{arXiv:math/0311388v1} (2003).
+
+\bibitem{M} Y.~Odagiri,
+\emph{Optimal Multiplication Formulas in Field Extensions and Rank Doubling
+over Finite Fields}, companion preprint, 26 December 2026.
+
+\bibitem{C} Y.~Odagiri,
+\emph{Testing All Tensor Flattenings for Rank at Most Two with
+Logarithmically Many Cuts}, companion preprint, 26 December 2026.
+\end{thebibliography}
+\end{document}
