@@ -1,0 +1,21 @@
+{
+  "challenge_module": "SpectrumReview.Challenge",
+  "solution_module": "SpectrumReview.Solution",
+  "theorem_names": [
+    "SpectrumReview.finite_spectrum",
+    "SpectrumReview.active_count",
+    "SpectrumReview.interval",
+    "SpectrumReview.boundary",
+    "SpectrumReview.runner_up",
+    "SpectrumReview.gap_iff",
+    "SpectrumReview.infinite_spectrum",
+    "SpectrumReview.product_model",
+    "SpectrumReview.cut_criteria",
+    "SpectrumReview.uniform_tests"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

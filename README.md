@@ -4,7 +4,9 @@
 
 The Lean 4 formalization accompanies the preprint by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784) dated 26 December 2026.
 
-[Version DOI 10.5281/zenodo.25648219](https://doi.org/10.5281/zenodo.25648219) · The preprint and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Hexagon 2612.08196v2](https://hexagonmath.org/abs/2612.08196v2) · [Formalization metadata](formalization.yaml) · Reserved Zenodo DOI `10.5281/zenodo.25648219`
+
+The Lean code, including the 55 companion modules in `vendor/`, and the registration files are licensed under [Apache 2.0](LICENSE). The preprint and its TeX source remain under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Over a finite field of order $q$, consider a tensor with $d\ge 2$ axes of dimensions at least two. An axis is active if its singleton flattening has rank at least two. Assume every flattening has matrix rank at most two. Under this assumption every active axis has singleton rank exactly two.
 
@@ -39,6 +41,32 @@ In the `FlatteningRankSpectrum` namespace, [Consequences](FlatteningRankSpectrum
 
 [Fields](FlatteningRankSpectrum/Fields.lean) contains `fixed_axes_infinite`, `spectrum_infinite`, `spectrum_algClosed` and `hasGap_iff`. [ShortTests](FlatteningRankSpectrum/ShortTests.lean) contains `all_cuts` and `uniform_tests`.
 
+## Comparing the statements with the proofs
+
+The [Challenge](SpectrumReview/Challenge.lean) uses only Mathlib. Its ten deliberate placeholders specify the statements selected by [Comparator](comparator.json). The [Solution](SpectrumReview/Solution.lean) proves them from the [library accompanying the preprint](https://github.com/ixixi/flattening-rank-spectrum/tree/a87ee4e5624993aa1f1b3b09be91eec429190147). The included modules from the [testing project](https://github.com/ixixi/tensor-flattening-tests/tree/3972cabff71fb99757506a4d8bb31e1ac028e601) and the [multiplication project](https://github.com/ixixi/quadratic-multiplication-rank/tree/5385451265ef6b344ec9387c8c4072773b057adb) agree byte for byte with those revisions.
+
+Both ranks in the Challenge are minima over lengths of decompositions. The Solution identifies them with the minima in the library using its proofs that such decompositions exist. Every use of the scalar multiplication rank in the spectrum formulas assumes a quadratic field extension and a nonzero linear functional. The auxiliary convention $R_0=0$ has no effect on those formulas. For positive arities, a basis expansion in the finite-dimensional extension ensures a nonempty set of possible lengths. The results leave later $R_s$ as parameters.
+
+| Paper | Declarations in `SpectrumReview` | What is compared |
+|---|---|---|
+| Theorem 1.1 | `finite_spectrum`, `active_count` | Prescribed and unrestricted ranks, the maximum and the number of active axes at ranks above $d$ |
+| Theorem 1.2 | `interval`, `boundary`, `runner_up` | The interval range, the full and fully active spectra at $q+2$ axes, and the second largest rank beyond the first gap |
+| Theorem 1.3 | `gap_iff`, `infinite_spectrum` | The field criterion and both infinite-field spectra for $d\ge1$ |
+| Theorem 2.1 | `product_model` | The equivalence with taking the coefficient of $\omega$ in a product in an algebra with $\omega^2=a+b\omega$ |
+| Corollary 6.1 | `cut_criteria` | Exact detection by (W) and (T) together, and preservation for at least four prescribed active axes under (W) alone |
+| Corollary 6.2 | `uniform_tests` | One logarithmic list of cuts chosen before the field and dimensions |
+
+Condition (T) requires a listed cut separating each specified axis of dimension at least three from any two other axes simultaneously. A prescribed active set can be empty, giving ranks zero and one. A single active axis cannot occur.
+
+On Linux with bubblewrap available, run the following commands in the project root.
+
+```sh
+lake build SpectrumReview.Solution
+lake comparator
+```
+
+## Rebuilding the preprint
+
 To build the paper from its self-contained TeX source, run in `paper/`
 
 ```sh
@@ -47,4 +75,4 @@ SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 TZ=UTC latexmk -pdf -interactio
 
 ## AI assistance
 
-OpenAI Codex (GPT-6.3 Astra) helped develop the coordinate proof and gap analysis, formalize the results, prepare the manuscript and figure, and check the literature and proofs. The paper describes the contributions in its acknowledgments.
+Yuri Odagiri directed the research and checked and understood parts of the paper. AI generated most of the text. Research notes prepared with ChatGPT (GPT-6.3 Astra) suggested connecting the two companion results. OpenAI Codex (GPT-6.3 Astra) developed the coordinate proof and gap analysis, formalized and checked the results, prepared the manuscript and figure, and assisted with literature checks. Gemini provided manuscript feedback. Only AI agents reviewed the Lean content. The author has not checked the Lean formalization personally.

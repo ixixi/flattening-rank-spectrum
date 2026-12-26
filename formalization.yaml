@@ -1,0 +1,241 @@
+version: v0.4
+project:
+  name: Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two
+  description: >-
+    Which ordinary tensor ranks can occur when every matrix flattening has
+    rank at most two? For d ≥ 2 axes of dimensions at least two, all ranks
+    from zero to d occur over every field. Over an infinite field this is the
+    full spectrum. Over a finite field of size q the remaining candidates
+    are the ranks R_s of the scalar multiplication form on a quadratic
+    extension for 3 ≤ s ≤ d. Each occurs and the maximum is R_d. The first
+    gap appears at d = q + 2, when 2q + 2 is the only rank above d. For
+    d ≥ q + 3 the second largest rank is R_(d−1), at least three below the
+    maximum. We determine the spectrum for each prescribed set of active
+    axes and characterize the tensors as products in quadratic algebras.
+    For d ≥ 4, one logarithmic list of cuts preserves all these spectra.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.RA, math.CO]
+  msc2020: [15A69, 11T30]
+
+sources:
+  - title: Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.08196v2
+    type: paper
+    location: Theorems 1.1, 1.2, 1.3 and 2.1, Corollaries 6.1 and 6.2
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The authorship and source version are recorded in the preprint.
+      Section 7 identifies the supporting Lean declarations. The paper and
+      formalization were developed together.
+  - title: Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.08207v1
+    type: paper
+    location: Sections 2 to 4, 8, 9, 12 and 14
+    relationship: formalizes
+    note: >-
+      The scalar multiplication rank estimates and doubling theorem used
+      in Sections 4 and 5 of the present paper are proved in the included
+      QuadraticMultiplication library.
+  - title: Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.08203v1
+    type: paper
+    location: Theorems 1.1 and 1.3, Proposition 5.2
+    relationship: formalizes
+    note: >-
+      The included TensorFlatteningTests library supplies the flattening
+      lemmas, separation criteria and logarithmic construction used here.
+  - title: On the ideals of secant varieties of Segre varieties
+    authors: [J. M. Landsberg, L. Manivel]
+    id: https://arxiv.org/abs/math/0311388v1
+    type: paper
+    location: Theorem 5.1
+    relationship: background
+    note: Comparison over the complex numbers in Section 1.
+  - title: Tensor ranks on tangent developable of Segre varieties
+    authors: [E. Ballico, A. Bernardi]
+    id: https://arxiv.org/abs/1210.7976v2
+    type: paper
+    location: Theorem 1 and Corollary 1
+    relationship: background
+    note: Comparison over algebraically closed fields of characteristic zero in Section 1.
+  - title: On the multilinear complexity of associative algebras
+    authors: [M. Bläser, H. Mayer, D. Shringi]
+    id: https://doi.org/10.4230/LIPIcs.STACS.2023.12
+    location: Lemma 7
+    type: paper
+    relationship: background
+    note: Comparison with a division algebra lower bound.
+  - title: Ranks of 0-1 arrays of size 2×2×2 and 2×2×2×2
+    authors: [M. R. Bremner, S. G. Stavrou]
+    id: https://arxiv.org/abs/1112.0298v1
+    location: Section 4.1
+    type: paper
+    relationship: background
+    note: The tables for unrestricted binary arrays are used only for comparison.
+
+related_formalizations:
+  - id: https://github.com/ixixi/flattening-rank-spectrum/tree/a87ee4e5624993aa1f1b3b09be91eec429190147
+    relationship: builds-on
+    note: >-
+      This revision contains the complete proof library and preprint.
+      The new modules compare its results using explicit minimum lengths
+      and flattening matrices. Priority and first formalization are undetermined.
+  - id: https://github.com/ixixi/tensor-flattening-tests/tree/3972cabff71fb99757506a4d8bb31e1ac028e601
+    relationship: builds-on
+    note: The 28 included TensorFlatteningTests modules agree byte for byte with this revision.
+  - id: https://github.com/ixixi/quadratic-multiplication-rank/tree/5385451265ef6b344ec9387c8c4072773b057adb
+    relationship: builds-on
+    note: The 27 included QuadraticMultiplication modules agree byte for byte with this revision.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: Lean 4.35.0 with Lake and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+    - method: other
+      framework: OpenAI ChatGPT
+      models: [GPT-6.3 Astra]
+      tool_setup: Research notes on the connection between the two companion results.
+    - method: other
+      framework: Google Gemini
+      models: [Gemini]
+      tool_setup: Manuscript review feedback. The model version is unspecified.
+  notes: >-
+    Yuri Odagiri directed the research and is responsible for the project.
+    AI generated most of the manuscript and the Lean formalization. OpenAI Codex
+    developed the coordinate proof and rank analysis, wrote and tested the Lean
+    proofs and comparison modules, prepared the manuscript and figure, and
+    assisted with literature checks.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex (GPT-6.3 Astra), Google Gemini]
+  notes: >-
+    Separate agent reviews examined the mathematics, manuscript, source
+    correspondence and Lean evidence. Gemini provided manuscript feedback.
+    Yuri Odagiri checked and understood parts of the paper. Only AI agents
+    reviewed the Lean content. The author has not checked it personally.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: SpectrumReview
+  statements:
+    - source: Theorem 1.1
+      lean: SpectrumReview.finite_spectrum
+      module: SpectrumReview.Solution
+      status: proved
+      note: The fixed and unrestricted spectra and the maximum for every nonzero functional on any quadratic field extension.
+    - source: Theorem 1.1
+      lean: SpectrumReview.active_count
+      module: SpectrumReview.Solution
+      status: proved
+      note: A rank above the number of axes fixes the size of the active set.
+    - source: Theorem 1.2
+      lean: SpectrumReview.interval
+      module: SpectrumReview.Solution
+      status: proved
+      note: The exact threshold for an interval and the initial spectrum.
+    - source: Theorem 1.2
+      lean: SpectrumReview.boundary
+      module: SpectrumReview.Solution
+      status: proved
+      note: At q + 2 axes the unrestricted and fully active spectra require no extension as input.
+    - source: Theorem 1.2
+      lean: SpectrumReview.runner_up
+      module: SpectrumReview.Solution
+      status: proved
+      note: The second largest attained rank and its separation from the maximum for d ≥ q + 3.
+    - source: Theorem 1.3
+      lean: SpectrumReview.gap_iff
+      module: SpectrumReview.Solution
+      status: proved
+      note: The field and arity criterion for all d ≥ 1, without a choice of extension.
+    - source: Theorem 1.3
+      lean: SpectrumReview.infinite_spectrum
+      module: SpectrumReview.Solution
+      status: proved
+      note: The unrestricted and prescribed spectra for all infinite fields.
+    - source: Theorem 2.1
+      lean: SpectrumReview.product_model
+      module: SpectrumReview.Solution
+      status: proved
+      note: The quadratic algebra can also be split or have a double root. The equivalence holds for each nonempty finite axis set.
+    - source: Corollary 6.1
+      lean: SpectrumReview.cut_criteria
+      module: SpectrumReview.Solution
+      status: proved
+      note: The two separation conditions characterize exact detection. Condition W suffices for prescribed active sets of size at least four.
+    - source: Corollary 6.2
+      lean: SpectrumReview.uniform_tests
+      module: SpectrumReview.Solution
+      status: proved
+      note: One list of nonconstant cuts of the stated length works before choosing the field and dimensions.
+
+status:
+  scope: >-
+    Comparator checks the ten declarations below. Product ranks are used only
+    for quadratic field extensions and nonzero functionals. The spectrum
+    formulas leave later product ranks as parameters. Intermediate results are part of the proof
+    library. Deliberate placeholders occur only in the separate Challenge file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &standard [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SpectrumReview.finite_spectrum
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.active_count
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.interval
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.boundary
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.runner_up
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.gap_iff
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.infinite_spectrum
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.product_model
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.cut_criteria
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: SpectrumReview.uniform_tests
+      file: SpectrumReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard

@@ -20,3 +20,7 @@ srcDir = "vendor"
 [[lean_lib]]
 name = "QuadraticMultiplication"
 srcDir = "vendor"
+
+[[lean_lib]]
+name = "SpectrumReview"
+roots = ["SpectrumReview.Challenge", "SpectrumReview.Solution"]
