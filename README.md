@@ -20,15 +20,15 @@ Each $f_i$ takes values in the algebra with basis $1,\omega$, and $[\omega]$ ext
 Over $\mathbb F_q$, let $R_s$ be the rank over $\mathbb F_q$ of multiplying $s-1$ elements of $\mathbb F_{q^2}$. Equivalently, this is the rank of $\lambda(x_1\cdots x_s)$ for any nonzero base-field linear functional $\lambda$. For $d\ge2$ the full spectrum $S$ and its maximum are
 
 $$
-S=\{0,\ldots,d\}\cup\{R_s:3\le s\le d\},
+S=\lbrace 0,\ldots,d\rbrace\cup\lbrace R_s:3\le s\le d\rbrace,
 \qquad \max S=R_d.
 $$
 
-At $d=q+2$ the only rank above $d$ is $2q+2$. For $d\ge q+3$ the second largest rank is $R_{d-1}\le R_d-3$. Theorems 1.1–1.3 give the gap criterion without needing numerical values for the later multiplication ranks. Over every infinite field the spectrum is $\{0,\ldots,d\}$. For $d=1$ it is $\{0,1\}$ over every field.
+At $d=q+2$ the only rank above $d$ is $2q+2$. For $d\ge q+3$ the second largest rank is $R_{d-1}\le R_d-3$. Theorems 1.1–1.3 give the gap criterion without needing numerical values for the later multiplication ranks. Over every infinite field the spectrum is $\lbrace 0,\ldots,d\rbrace$. For $d=1$ it is $\lbrace 0,1\rbrace$ over every field.
 
 ## Prescribing the active axes
 
-An axis is active if its singleton flattening has rank at least two. With all flattenings bounded by two, a prescribed set of $s\ge2$ active axes gives precisely the ranks $\{2,s,R_s\}$ over $\mathbb F_q$ and $\{2,s\}$ over an infinite field. With no active axes the ranks are zero and one. Exactly one active axis is impossible.
+An axis is active if its singleton flattening has rank at least two. With all flattenings bounded by two, a prescribed set of $s\ge2$ active axes gives precisely the ranks $\lbrace 2,s,R_s\rbrace$ over $\mathbb F_q$ and $\lbrace 2,s\rbrace$ over an infinite field. With no active axes the ranks are zero and one. Exactly one active axis is impossible.
 
 A list of cuts satisfies (W) if, for any two disjoint pairs of axes, some listed cut separates the members of both pairs. Over any field, (W) alone preserves the rank spectrum for each prescribed active set $S$ of size $s\ge4$ (Corollary 6.1). The ranks are $2,s$ over an infinite field and $2,s,R_s$ over $\mathbb F_q$. In particular, at $d=q+2$ over $\mathbb F_q$ with all axes active, the ranks are $2,q+2,2q+2$.
 
