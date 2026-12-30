@@ -1,28 +1,46 @@
 # Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two
 
-[Project repository](https://github.com/ixixi/flattening-rank-spectrum) · [Preprint PDF](paper/main.pdf) · [TeX source](paper/main.tex) · [Lean entry point](FlatteningRankSpectrum.lean) · [Type and axiom checks](checks/Verify.lean)
+Over $\mathbb F_2$, a $2\times2\times2\times2$ tensor can have **rank six** even when every flattening has matrix rank at most two. Under the very same constraints, **rank five is impossible**. Over $\mathbb C$ the ranks run from zero through four. Why does the field create a gap?
+
+[Read the paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [Lean entry point](FlatteningRankSpectrum.lean) · [Type and axiom checks](checks/Verify.lean) · [Project repository](https://github.com/ixixi/flattening-rank-spectrum)
+
+Now take $d\ge1$ axes of dimensions at least two. Group the axes into rows and columns in every possible way and impose the matrix rank bound two each time. The ordinary tensor ranks over the ground field $F$ skip an integer below their maximum **if and only if** $F$ is finite and $d\ge |F|+2$ (Theorem 1.3).
+
+## Where the extra ranks come from
+
+Theorem 2.1 recovers a product in a two-dimensional algebra from the flattenings. For $d\ge2$, a tensor passes the tests exactly when it has the form
+
+$$
+T(x_1,\ldots,x_d)=[\omega]\prod_{i=1}^{d} f_i(x_i),
+\qquad \omega^2=a+b\omega,\quad a,b\in F.
+$$
+
+Each $f_i$ takes values in the algebra with basis $1,\omega$, and $[\omega]$ extracts the second coordinate. The quadratic defining the algebra may have two distinct roots in $F$, a repeated root in $F$, or no root in $F$. In the last case the algebra is a quadratic field. Only the field case can produce a gap.
+
+Over $\mathbb F_q$, let $R_s$ be the rank over $\mathbb F_q$ of multiplying $s-1$ elements of $\mathbb F_{q^2}$. Equivalently, this is the rank of $\lambda(x_1\cdots x_s)$ for any nonzero base-field linear functional $\lambda$. For $d\ge2$ the full spectrum $S$ and its maximum are
+
+$$
+S=\{0,\ldots,d\}\cup\{R_s:3\le s\le d\},
+\qquad \max S=R_d.
+$$
+
+At $d=q+2$ the only rank above $d$ is $2q+2$. For $d\ge q+3$ the second largest rank is $R_{d-1}\le R_d-3$. Theorems 1.1–1.3 give the gap criterion without needing numerical values for the later multiplication ranks. Over every infinite field the spectrum is $\{0,\ldots,d\}$. For $d=1$ it is $\{0,1\}$ over every field.
+
+## Prescribing the active axes
+
+An axis is active if its singleton flattening has rank at least two. With all flattenings bounded by two, a prescribed set of $s\ge2$ active axes gives precisely the ranks $\{2,s,R_s\}$ over $\mathbb F_q$ and $\{2,s\}$ over an infinite field. With no active axes the ranks are zero and one. Exactly one active axis is impossible.
+
+A list of cuts satisfies (W) if, for any two disjoint pairs of axes, some listed cut separates the members of both pairs. Over any field, (W) alone preserves the rank spectrum for each prescribed active set $S$ of size $s\ge4$ (Corollary 6.1). The ranks are $2,s$ over an infinite field and $2,s,R_s$ over $\mathbb F_q$. In particular, at $d=q+2$ over $\mathbb F_q$ with all axes active, the ranks are $2,q+2,2q+2$.
+
+For every $d\ge4$, Corollary 6.2 gives one list of $5\lceil\log_2 d\rceil-2$ nonconstant cuts, allowing repetitions, that preserves the full spectrum and each prescribed active set over every field.
+
+## Version and licenses
 
 The Lean 4 formalization accompanies the preprint by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784) dated 26 December 2026.
 
 [Hexagon 2612.08196v2](https://hexagonmath.org/abs/2612.08196v2) · [Formalization metadata](formalization.yaml) · Reserved Zenodo DOI `10.5281/zenodo.25648219`
 
 The Lean code, including the 55 companion modules in `vendor/`, and the registration files are licensed under [Apache 2.0](LICENSE). The preprint and its TeX source remain under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Over a finite field of order $q$, consider a tensor with $d\ge 2$ axes of dimensions at least two. An axis is active if its singleton flattening has rank at least two. Assume every flattening has matrix rank at most two. Under this assumption every active axis has singleton rank exactly two.
-
-Write $R_s$ for the ordinary rank over the base field of a nonzero linear functional applied to a product of $s$ elements of the quadratic extension.
-
-* For a prescribed set of $s\ge2$ active axes the possible ordinary ranks are exactly $2,s,R_s$.
-* With no support restriction the spectrum is $\{0,\ldots,d\}\cup\{R_s:3\le s\le d\}$ and the maximum is $R_d$.
-* The spectrum is an interval exactly for $d\le q+1$. At $d=q+2$ the only rank above $d$ is $2q+2$. At $d\ge q+3$ the second largest rank is $R_{d-1}$ and lies at least three below the maximum.
-
-More generally let $d\ge1$, with all dimensions at least two. When $d=1$, every flattening has just one row or one column, so there are no active axes and the ranks are $0,1$. Over any infinite field, including every algebraically closed field, the spectrum is exactly $\{0,\ldots,d\}$. On a prescribed set of $s\ge2$ active axes it is $\{2,s\}$. Theorem 1.3 gives a criterion over arbitrary fields. There is a missing nonnegative integer below an attained rank if and only if the field is finite and $d\ge q+2$.
-
-For instance, in four axes over the field with two elements, rank six occurs and rank five is impossible under the flattening conditions.
-
-A list of cuts satisfies (W) if, for any two disjoint pairs of axes, some listed cut separates the members of both pairs. Over any field, (W) alone preserves the rank spectrum for each prescribed active set $S$ of size $s\ge4$ (Corollary 6.1). The ranks are $2,s$ over an infinite field and $2,s,R_s$ over $\mathbb F_q$. In particular, at $d=q+2$ over $\mathbb F_q$ with all axes active, the ranks are $2,q+2,2q+2$.
-
-For every $d\ge4$, Corollary 6.2 gives one list of $5\lceil\log_2 d\rceil-2$ nonconstant cuts, allowing repetitions, that preserves the full spectrum and each prescribed active set over every field.
 
 ## Verification
 
