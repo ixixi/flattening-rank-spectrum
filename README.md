@@ -6,7 +6,7 @@ Over $\mathbb F_2$, a $2\times2\times2\times2$ tensor can have **rank six** even
 
 Now take $d\ge1$ axes of dimensions at least two. Group the axes into rows and columns in every possible way and impose the matrix rank bound two each time. The ordinary tensor ranks over the ground field $F$ skip an integer below their maximum **if and only if** $F$ is finite and $d\ge |F|+2$ (Theorem 1.3).
 
-The Lean 4 proofs of the rank spectrum, gap criterion and results on shorter test lists assume no unproved external theorem. They use the [bundled Lean modules](vendor/) from both companion papers. Their transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. None requires an unproved external theorem. The proofs use the [bundled Lean modules](vendor/) from both companion papers. The transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Where the extra ranks come from
 
